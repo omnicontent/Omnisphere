@@ -34,5 +34,28 @@
       </div>
     </main>
     <script src="https://tympanus.net/codrops/adpacks/cda.js"></script>
+    <script>
+      // WordPress Plugin Background Fix
+      document.addEventListener('DOMContentLoaded', function() {
+        // Force background color inheritance for marble elements
+        function fixMarbleBackground() {
+          const marbleElements = document.querySelectorAll('.marble-background, [class*="marble"]');
+          marbleElements.forEach(function(element) {
+            // Remove any WordPress theme background overrides
+            element.style.setProperty('background', 'inherit', 'important');
+            element.style.setProperty('background-color', 'inherit', 'important');
+            element.style.setProperty('background-image', 'inherit', 'important');
+          });
+        }
+        
+        // Run immediately and also after a short delay to catch dynamic content
+        fixMarbleBackground();
+        setTimeout(fixMarbleBackground, 100);
+        setTimeout(fixMarbleBackground, 500);
+        
+        // Also run when the page is fully loaded
+        window.addEventListener('load', fixMarbleBackground);
+      });
+    </script>
   </body>
 </html>
